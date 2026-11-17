@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd backend && AUTH_DEV_MODE=true .venv/bin/uvicorn app.main:app --reload --port 8000"],
+      "port": 8000
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd frontend && VITE_AUTH_DEV_MODE=true npm run dev -- --port 5173 --strictPort"],
+      "port": 5173
+    }
+  ]
+}
