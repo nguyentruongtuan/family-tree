@@ -4,3 +4,8 @@ backend/.venv/
 backend/uploads/
 __pycache__/
 .pytest_cache/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan

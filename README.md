@@ -21,7 +21,22 @@ Build a family tree, invite relatives to claim their place in it, and publish it
 
 Permissions: the tree owner can edit; users linked to a person in the tree can view it; anyone can view a tree with a public link.
 
-## Setup
+## Run everything with Docker
+
+```bash
+cp .env.example .env   # fill in the Firebase values (see "Firebase" below)
+docker compose up -d --build
+```
+
+Open http://localhost:8090 (change with `WEB_PORT`; keep `FRONTEND_URL` in step). This starts:
+
+- `mongo` — MongoDB 7, data in the `mongo-data` volume (also published on `MONGO_PORT`, default 27017)
+- `api` — the FastAPI app; uploaded photos are kept in the `uploads` volume
+- `web` — the built UI served by nginx, which also proxies `/api` and `/uploads` to `api`
+
+The `VITE_*` values are baked into the UI at build time, so rebuild (`--build`) after changing them. To try it without Firebase, set `AUTH_DEV_MODE=true` in `.env` (local only).
+
+## Local development setup
 
 ### 1. Firebase
 

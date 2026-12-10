@@ -33,8 +33,27 @@ export function useMe() {
   return useQuery({ queryKey: ["me", user?.uid], queryFn: api.me, enabled: Boolean(user) })
 }
 
-function UserMenu() {
+function useLogout() {
   const { signOut } = useAuth()
+  const navigate = useNavigate()
+  return async () => {
+    await signOut()
+    navigate("/login")
+  }
+}
+
+function LogoutButton() {
+  const logout = useLogout()
+  return (
+    <Button variant="ghost" size="sm" className="h-9 gap-1.5" onClick={logout} aria-label="Log out" title="Log out">
+      <LogOut className="size-4" />
+      <span className="hidden sm:inline">Log out</span>
+    </Button>
+  )
+}
+
+function UserMenu() {
+  const logout = useLogout()
   const { data: me } = useMe()
   const navigate = useNavigate()
   if (!me) return null
@@ -58,12 +77,7 @@ function UserMenu() {
           <Settings /> Edit profile
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={async () => {
-            await signOut()
-            navigate("/login")
-          }}
-        >
+        <DropdownMenuItem onClick={logout}>
           <LogOut /> Sign out
         </DropdownMenuItem>
       </DropdownMenuContent>
@@ -79,7 +93,10 @@ export function Header({ children }: { children?: ReactNode }) {
         <Brand />
         <div className="flex-1">{children}</div>
         {user ? (
-          <UserMenu />
+          <>
+            <UserMenu />
+            <LogoutButton />
+          </>
         ) : (
           <Button size="sm" nativeButton={false} render={<Link to="/login" />}>
             Sign in
